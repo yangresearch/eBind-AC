@@ -1,0 +1,36 @@
+
+/* GCC inline NDK version for Linux64 */
+
+#include "miracl.h"
+
+
+mr_small muldiv(mr_small a,mr_small b,mr_small c,mr_small m,mr_small *rp)
+{
+    __uint128_t t = (__uint128_t)a * b + c;
+    mr_small q = (mr_small)(t / m);
+    *rp = (mr_small)(t % m);
+    return q;
+}
+
+mr_small muldvm(mr_small a,mr_small c,mr_small m,mr_small *rp)
+{
+    __uint128_t dividend = ((__uint128_t)a << 64) | c;
+    mr_small q = (mr_small)(dividend / m);
+    *rp = (mr_small)(dividend % m); 
+    return q;
+}
+
+mr_small muldvd(mr_small a,mr_small b,mr_small c,mr_small *rp)
+{
+    __uint128_t t = (__uint128_t)a * b + c;
+    *rp = (mr_small)(t);
+    return (mr_small)(t >> 64);
+}
+
+void muldvd2(mr_small a,mr_small b,mr_small *c,mr_small *rp)
+{
+    __uint128_t t = (__uint128_t)a * b + *c + *rp;
+    *rp = (mr_small)(t);
+    *c  = (mr_small)(t >> 64);
+}
+
